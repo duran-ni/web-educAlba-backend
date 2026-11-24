@@ -8,6 +8,7 @@ import dev.duran.web_educAlba_backend.user.core.UserRepository;
 
 import java.util.Set;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -17,17 +18,23 @@ import dev.duran.web_educAlba_backend.facade.encrypt.IEncryptFacade;
 @Component
 public class DataSeeder implements CommandLineRunner {
 
-    private static final String INITIAL_ADMIN_EMAIL = "admin@educalba.com";
-    private static final String INITIAL_ADMIN_PASSWORD = "AdminEducAlba123";
-
     private final RoleService roleService;
     private final UserRepository userRepository;
     private final IEncryptFacade encryptFacade;
+    private final String initialAdminEmail;
+    private final String initialAdminPassword;
 
-    public DataSeeder(RoleService roleService, UserRepository userRepository, IEncryptFacade encryptFacade) {
+    public DataSeeder(
+            RoleService roleService,
+            UserRepository userRepository,
+            IEncryptFacade encryptFacade,
+            @Value("${app.admin.initial-email}") String initialAdminEmail,
+            @Value("${app.admin.initial-password}") String initialAdminPassword) {
         this.roleService = roleService;
         this.userRepository = userRepository;
         this.encryptFacade = encryptFacade;
+        this.initialAdminEmail = initialAdminEmail;
+        this.initialAdminPassword = initialAdminPassword;
     }
 
     @Override
@@ -39,13 +46,13 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private void seedInitialAdmin(RoleEntity adminRole) {
-        if (userRepository.existsByEmail(INITIAL_ADMIN_EMAIL)) {
+        if (userRepository.existsByEmail(initialAdminEmail)) {
             return;
         }
 
         UserEntity admin = UserEntity.builder()
-            .email(INITIAL_ADMIN_EMAIL)
-            .password(encryptFacade.encode("bcrypt", INITIAL_ADMIN_PASSWORD))
+            .email(initialAdminEmail)
+            .password(encryptFacade.encode("bcrypt", initialAdminPassword))
             .roles(Set.of(adminRole))
             .build();
 
