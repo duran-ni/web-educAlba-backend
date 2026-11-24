@@ -36,7 +36,7 @@ class DataSeederTest {
         when(userRepository.existsByEmail("admin@educalba.com")).thenReturn(false);
         when(encryptFacade.encode("bcrypt", "AdminEducAlba123")).thenReturn("hashed-password");
 
-        DataSeeder dataSeeder = new DataSeeder(roleService, userRepository, encryptFacade);
+        DataSeeder dataSeeder = new DataSeeder(roleService, userRepository, encryptFacade, "admin@educalba.com", "AdminEducAlba123");
         dataSeeder.run();
 
         verify(userRepository).save(any(UserEntity.class));
@@ -48,7 +48,7 @@ class DataSeederTest {
         when(roleService.getOrCreateRole(RoleNames.ADMIN)).thenReturn(adminRole);
         when(userRepository.existsByEmail("admin@educalba.com")).thenReturn(true);
 
-        DataSeeder dataSeeder = new DataSeeder(roleService, userRepository, encryptFacade);
+        DataSeeder dataSeeder = new DataSeeder(roleService, userRepository, encryptFacade, "admin@educalba.com", "AdminEducAlba123");
         dataSeeder.run();
 
         verify(userRepository, never()).save(any(UserEntity.class));
