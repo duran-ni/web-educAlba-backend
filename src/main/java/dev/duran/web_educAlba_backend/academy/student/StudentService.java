@@ -35,6 +35,8 @@ public class StudentService {
                 .lastName(request.lastName())
                 .serviceOfInterest(request.serviceOfInterest())
                 .educationalStage(request.educationalStage())
+                .age(request.age())
+                .phone(request.phone())
                 .status(StudentStatus.ACTIVE)
                 .build();
 
@@ -50,6 +52,8 @@ public class StudentService {
         student.setLastName(request.lastName());
         student.setServiceOfInterest(request.serviceOfInterest());
         student.setEducationalStage(request.educationalStage());
+        student.setAge(request.age());
+        student.setPhone(request.phone());
 
         Student updatedStudent = studentRepository.save(student);
         return toResponse(updatedStudent);
