@@ -56,7 +56,7 @@ class StudentControllerTest {
     @Test
     @DisplayName("A new student can be created")
     void testCreate_ReturnsCreated() throws Exception {
-        StudentRequest request = new StudentRequest("Ana", "Garcia", "Refuerzo", EducationalStage.PRIMARIA);
+        StudentRequest request = new StudentRequest("Ana", "Garcia", "Refuerzo", EducationalStage.PRIMARIA, null, null);
 
         mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
@@ -68,9 +68,37 @@ class StudentControllerTest {
     }
 
     @Test
+    @DisplayName("A new student can be created with age and phone")
+    void testCreate_WithAgeAndPhone_StoresThem() throws Exception {
+        StudentRequest request = new StudentRequest("Noa", "Fernandez", "Refuerzo", EducationalStage.PRIMARIA, 9,
+                "612345678");
+
+        mockMvc.perform(post("/api/admin/students")
+                .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.age").value(9))
+                .andExpect(jsonPath("$.phone").value("612345678"));
+    }
+
+    @Test
+    @DisplayName("Creating a student with an invalid phone format is rejected")
+    void testCreate_InvalidPhoneFormat_ReturnsBadRequest() throws Exception {
+        StudentRequest request = new StudentRequest("Noa", "Fernandez", "Refuerzo", EducationalStage.PRIMARIA, 9,
+                "123");
+
+        mockMvc.perform(post("/api/admin/students")
+                .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     @DisplayName("All students can be listed")
     void testGetAll_ReturnsOk() throws Exception {
-        StudentRequest request = new StudentRequest("Luis", "Perez", "Talleres", EducationalStage.ESO);
+        StudentRequest request = new StudentRequest("Luis", "Perez", "Talleres", EducationalStage.ESO, null, null);
 
         mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
@@ -87,7 +115,7 @@ class StudentControllerTest {
     @Test
     @DisplayName("An existing student can be updated")
     void testUpdate_ReturnsOk() throws Exception {
-        StudentRequest createRequest = new StudentRequest("Marta", "Ruiz", "Refuerzo", EducationalStage.INFANTIL);
+        StudentRequest createRequest = new StudentRequest("Marta", "Ruiz", "Refuerzo", EducationalStage.INFANTIL, null, null);
 
         String createBody = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
@@ -99,7 +127,7 @@ class StudentControllerTest {
                 .getContentAsString();
 
         StudentResponse created = mapper.readValue(createBody, StudentResponse.class);
-        StudentRequest updateRequest = new StudentRequest("Marta", "Ruiz Gomez", "Talleres", EducationalStage.PRIMARIA);
+        StudentRequest updateRequest = new StudentRequest("Marta", "Ruiz Gomez", "Talleres", EducationalStage.PRIMARIA, null, null);
 
         mockMvc.perform(put("/api/admin/students/" + created.id())
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
@@ -112,7 +140,7 @@ class StudentControllerTest {
     @Test
     @DisplayName("A deleted student can no longer be found")
     void testDelete_ThenGetReturnsNotFound() throws Exception {
-        StudentRequest createRequest = new StudentRequest("Pedro", "Lopez", "Refuerzo", EducationalStage.ESO);
+        StudentRequest createRequest = new StudentRequest("Pedro", "Lopez", "Refuerzo", EducationalStage.ESO, null, null);
 
         String createBody = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
@@ -163,7 +191,7 @@ class StudentControllerTest {
 
         WorkshopResponse workshop = mapper.readValue(workshopBody, WorkshopResponse.class);
 
-        StudentRequest createRequest = new StudentRequest("Elena", "Moreno", "Talleres", EducationalStage.ESO);
+        StudentRequest createRequest = new StudentRequest("Elena", "Moreno", "Talleres", EducationalStage.ESO, null, null);
 
         String createBody = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
