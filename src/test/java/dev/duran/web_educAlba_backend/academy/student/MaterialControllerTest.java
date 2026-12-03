@@ -72,7 +72,7 @@ class MaterialControllerTest {
     }
 
     private Long createStudent() throws Exception {
-        StudentRequest request = new StudentRequest("Carlos", "Diaz", "Refuerzo", EducationalStage.ESO);
+        StudentRequest request = new StudentRequest("Carlos", "Diaz", "Refuerzo", EducationalStage.ESO, null, null);
 
         String body = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))

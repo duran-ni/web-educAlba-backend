@@ -187,7 +187,7 @@ class WorkshopControllerTest {
 
         WorkshopResponse workshop = mapper.readValue(workshopBody, WorkshopResponse.class);
 
-        StudentRequest studentRequest = new StudentRequest("Sofia", "Diaz", "Talleres", EducationalStage.PRIMARIA);
+        StudentRequest studentRequest = new StudentRequest("Sofia", "Diaz", "Talleres", EducationalStage.PRIMARIA, null, null);
 
         String studentBody = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))

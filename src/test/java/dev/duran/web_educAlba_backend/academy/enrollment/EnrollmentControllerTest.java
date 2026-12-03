@@ -56,7 +56,7 @@ class EnrollmentControllerTest {
     }
 
     private Long createStudent() throws Exception {
-        StudentRequest request = new StudentRequest("Elena", "Torres", "Refuerzo", EducationalStage.PRIMARIA);
+        StudentRequest request = new StudentRequest("Elena", "Torres", "Refuerzo", EducationalStage.PRIMARIA, null, null);
 
         String body = mockMvc.perform(post("/api/admin/students")
                 .with(httpBasic(ADMIN_EMAIL, ADMIN_PASSWORD))
